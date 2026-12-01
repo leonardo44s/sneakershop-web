@@ -1,7 +1,9 @@
 const { Router } = require('express');
+const { listarStock, actualizarStock } = require('../controllers/adminStock.controller');
 
 const router = Router();
 
-// US-13 (Richard): aquí van las rutas del stock por talla
+router.get('/', listarStock);
+router.put('/:productId', actualizarStock);
 
 module.exports = router;
