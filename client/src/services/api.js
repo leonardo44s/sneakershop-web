@@ -29,3 +29,11 @@ export function apiGet(path, token) {
 export function apiPost(path, body, token) {
   return request(path, { method: 'POST', body, token });
 }
+
+export function apiPut(path, body, token) {
+  return request(path, { method: 'PUT', body, token });
+}
+
+export function apiPatch(path, body, token) {
+  return request(path, { method: 'PATCH', body, token });
+}

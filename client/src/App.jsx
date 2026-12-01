@@ -1,5 +1,6 @@
 import { Routes, Route } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
+import AdminLayout from './components/AdminLayout.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import CatalogPage from './pages/CatalogPage.jsx';
 import ProductDetailPage from './pages/ProductDetailPage.jsx';
@@ -11,6 +12,10 @@ import CheckoutPage from './pages/CheckoutPage.jsx';
 import OrderConfirmationPage from './pages/OrderConfirmationPage.jsx';
 import AdminLoginPage from './pages/admin/AdminLoginPage.jsx';
 import AdminHomePage from './pages/admin/AdminHomePage.jsx';
+import AdminProductsPage from './pages/admin/AdminProductsPage.jsx';
+import AdminProductFormPage from './pages/admin/AdminProductFormPage.jsx';
+import AdminStockPage from './pages/admin/AdminStockPage.jsx';
+import AdminOrdersPage from './pages/admin/AdminOrdersPage.jsx';
 
 export default function App() {
   return (
@@ -30,10 +35,17 @@ export default function App() {
         path="/admin"
         element={
           <ProtectedRoute>
-            <AdminHomePage />
+            <AdminLayout />
           </ProtectedRoute>
         }
-      />
+      >
+        <Route index element={<AdminHomePage />} />
+        <Route path="productos" element={<AdminProductsPage />} />
+        <Route path="productos/nuevo" element={<AdminProductFormPage />} />
+        <Route path="productos/:id" element={<AdminProductFormPage />} />
+        <Route path="stock" element={<AdminStockPage />} />
+        <Route path="pedidos" element={<AdminOrdersPage />} />
+      </Route>
     </Routes>
   );
 }
