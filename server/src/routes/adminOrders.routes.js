@@ -1,7 +1,14 @@
 const { Router } = require('express');
+const {
+  listarPedidos,
+  obtenerPedido,
+  cambiarEstado,
+} = require('../controllers/adminOrders.controller');
 
 const router = Router();
 
-// US-14 (Richard): aquí van las rutas de pedidos del administrador
+router.get('/', listarPedidos);
+router.get('/:id', obtenerPedido);
+router.patch('/:id/estado', cambiarEstado);
 
 module.exports = router;
