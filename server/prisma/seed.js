@@ -1,5 +1,6 @@
 const { PrismaClient } = require('@prisma/client');
 const bcrypt = require('bcryptjs');
+const { imagenProducto } = require('../src/utils/imagenes');
 
 const prisma = new PrismaClient();
 
@@ -30,10 +31,6 @@ const productos = [
 
 const tallas = ['37', '38', '39', '40', '41', '42', '43'];
 
-function imagen(texto) {
-  return `https://placehold.co/600x400/png?text=${encodeURIComponent(texto)}`;
-}
-
 async function main() {
   // Limpia las tablas para poder ejecutar el seed varias veces
   await prisma.orderItem.deleteMany();
@@ -55,7 +52,7 @@ async function main() {
         nombre: p.nombre,
         descripcion: `Zapatillas ${p.marca} ${p.nombre}, cómodas y con estilo para el uso diario.`,
         precio: p.precio,
-        imagenes: [imagen(`${p.marca} ${p.nombre}`)],
+        imagenes: [imagenProducto(p.marca, p.nombre)],
         activo: !p.inactivo,
         brandId: brandIds[p.marca],
         sizes: {
