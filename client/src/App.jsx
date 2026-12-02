@@ -10,6 +10,7 @@ import LoginPage from './pages/LoginPage.jsx';
 import CartPage from './pages/CartPage.jsx';
 import CheckoutPage from './pages/CheckoutPage.jsx';
 import OrderConfirmationPage from './pages/OrderConfirmationPage.jsx';
+import MyOrdersPage from './pages/MyOrdersPage.jsx';
 import AdminLoginPage from './pages/admin/AdminLoginPage.jsx';
 import AdminHomePage from './pages/admin/AdminHomePage.jsx';
 import AdminProductsPage from './pages/admin/AdminProductsPage.jsx';
@@ -28,6 +29,7 @@ export default function App() {
         <Route path="/carrito" element={<CartPage />} />
         <Route path="/checkout" element={<CheckoutPage />} />
         <Route path="/pedido/:codigo" element={<OrderConfirmationPage />} />
+        <Route path="/mis-pedidos" element={<MyOrdersPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
       <Route path="/admin/login" element={<AdminLoginPage />} />

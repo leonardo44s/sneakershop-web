@@ -34,6 +34,7 @@ export default function Header() {
           </NavLink>
           {isLoggedIn ? (
             <div className="header__user">
+              <NavLink to="/mis-pedidos">Mis pedidos</NavLink>
               <span className="header__name">Hola, {user.nombre.split(' ')[0]}</span>
               <button type="button" className="header__logout" onClick={handleLogout}>
                 Cerrar sesión
