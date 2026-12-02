@@ -1,8 +1,12 @@
+/* global jest */
 const { describe, test, expect, beforeAll, afterAll } = require('@jest/globals');
 const request = require('supertest');
 const bcrypt = require('bcryptjs');
 const app = require('../src/app');
 const prisma = require('../src/lib/prisma');
+
+// Supabase puede responder lento: damos más tiempo a la preparación y a cada prueba
+jest.setTimeout(60000);
 
 const correo = `test_admin_pedidos_${Date.now()}@correo.com`;
 const contrasena = 'clave1234';
