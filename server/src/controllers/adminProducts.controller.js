@@ -1,13 +1,10 @@
 const prisma = require('../lib/prisma');
+const { imagenProducto } = require('../utils/imagenes');
 
 // Tallas con las que nace cada zapatilla nueva (el stock lo asigna US-13)
 const TALLAS = ['37', '38', '39', '40', '41', '42', '43'];
 
 const incluir = { brand: true, sizes: true };
-
-function imagenPorDefecto(marca, nombre) {
-  return `https://placehold.co/600x400/png?text=${encodeURIComponent(`${marca} ${nombre}`)}`;
-}
 
 function formatear(p) {
   return {
@@ -42,8 +39,8 @@ async function validarProducto(body) {
   if (!Number.isFinite(datos.precio) || datos.precio <= 0) {
     errores.precio = 'El precio debe ser mayor a 0';
   }
-  if (datos.imagen && !/^https?:\/\//.test(datos.imagen)) {
-    errores.imagen = 'La imagen debe ser una dirección que empiece por http:// o https://';
+  if (datos.imagen && !/^(https?:\/\/|\/)/.test(datos.imagen)) {
+    errores.imagen = 'La imagen debe empezar por http://, https:// o / (foto local, ej. /zapatillas/nike-air-max-90.jpg)';
   }
 
   let brand = null;
@@ -95,7 +92,7 @@ async function crear(req, res, next) {
         descripcion: datos.descripcion || null,
         precio: datos.precio,
         brandId: datos.brandId,
-        imagenes: [datos.imagen || imagenPorDefecto(brand.nombre, datos.nombre)],
+        imagenes: [datos.imagen || imagenProducto(brand.nombre, datos.nombre)],
         activo: true,
         sizes: { create: TALLAS.map((talla) => ({ talla, stock: 0 })) },
       },
@@ -128,7 +125,7 @@ async function actualizar(req, res, next) {
         descripcion: datos.descripcion || null,
         precio: datos.precio,
         brandId: datos.brandId,
-        imagenes: [datos.imagen || imagenPorDefecto(brand.nombre, datos.nombre)],
+        imagenes: [datos.imagen || imagenProducto(brand.nombre, datos.nombre)],
       },
       include: incluir,
     });
