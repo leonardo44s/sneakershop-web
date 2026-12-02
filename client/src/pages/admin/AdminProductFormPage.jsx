@@ -13,8 +13,8 @@ function validar(datos) {
   if (datos.nombre.trim().length < 2) errores.nombre = 'El nombre es obligatorio';
   if (!datos.brandId) errores.brandId = 'Selecciona una marca';
   if (!(Number(datos.precio) > 0)) errores.precio = 'El precio debe ser mayor a 0';
-  if (datos.imagen.trim() && !/^https?:\/\//.test(datos.imagen.trim())) {
-    errores.imagen = 'La imagen debe ser una dirección que empiece por http:// o https://';
+  if (datos.imagen.trim() && !/^(https?:\/\/|\/)/.test(datos.imagen.trim())) {
+    errores.imagen = 'La imagen debe empezar por http://, https:// o / (foto local, ej. /zapatillas/nike-air-max-90.jpg)';
   }
   return errores;
 }
@@ -179,8 +179,12 @@ function ProductForm({ id }) {
           onChange={handleChange}
           error={errores.imagen}
         />
-        <p className="form-field__hint">Opcional. Si la dejas vacía se usa una imagen genérica.</p>
-        {datos.imagen.trim().startsWith('http') && (
+        <p className="form-field__hint">
+          Opcional. Puede ser una URL de internet o una foto de la carpeta client/public/zapatillas
+          (ej. /zapatillas/nike-air-max-90.jpg). Si la dejas vacía se busca la foto por marca y
+          modelo, y si no existe se usa una imagen genérica.
+        </p>
+        {/^(https?:\/\/|\/)/.test(datos.imagen.trim()) && (
           <img className="admin-preview" src={datos.imagen.trim()} alt="Vista previa" />
         )}
 

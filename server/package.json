@@ -4,14 +4,15 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-  "dev": "nodemon src/index.js",
-  "start": "node src/index.js",
-  "test": "jest --runInBand"
+    "images": "node prisma/update-images.js",
+    "dev": "nodemon src/index.js",
+    "start": "node src/index.js",
+    "test": "jest --runInBand"
   },
-"jest": {
-  "testEnvironment": "node",
-  "setupFiles": ["dotenv/config"],
-  "testTimeout": 15000
+  "jest": {
+    "testEnvironment": "node",
+    "setupFiles": ["dotenv/config"],
+    "testTimeout": 15000
   },
   "prisma": {
     "seed": "node prisma/seed.js"
