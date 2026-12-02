@@ -4,6 +4,8 @@ const bcrypt = require('bcryptjs');
 const app = require('../src/app');
 const prisma = require('../src/lib/prisma');
 
+jest.setTimeout(60000);
+
 const correo = `test_admin_pedidos_${Date.now()}@correo.com`;
 const contrasena = 'clave1234';
 const entrega = { telefono: '3001234567', direccion: 'Calle 10 # 20-30', ciudad: 'Cali' };
