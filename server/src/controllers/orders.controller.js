@@ -153,5 +153,16 @@ async function getOrderByCodigo(req, res, next) {
     return next(error);
   }
 }
-
-module.exports = { createOrder, getOrderByCodigo };
+async function listMyOrders(req, res, next) {
+  try {
+    const orders = await prisma.order.findMany({
+      where: { userId: req.user.id },
+      include: incluirDetalle,
+      orderBy: { fecha: 'desc' },
+    });
+    return res.json(orders.map(formatearPedido));
+  } catch (error) {
+    return next(error);
+  }
+}
+module.exports = { createOrder, listMyOrders, getOrderByCodigo };
